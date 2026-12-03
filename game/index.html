@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Letter Loom — a 60-second word-chain game</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<main class="loom">
+  <header class="masthead">
+    <h1>🧵 Letter Loom</h1>
+    <p class="tagline">Weave words. Chase the golden letter. Beat the clock.</p>
+  </header>
+
+  <!-- Start screen: rules, controls and the twist, all on screen. -->
+  <section id="screen-start" class="screen active" aria-label="Start screen">
+    <div class="card">
+      <h2>How to play</h2>
+      <ol class="rules">
+        <li>You get <strong>60 seconds</strong>. The loom gives you a start word.</li>
+        <li>Each word you type must start with the <strong>last letter</strong> of the previous word.
+          <span class="example">planet → <b>t</b>iger → <b>r</b>iver</span></li>
+        <li><strong>Golden letter <span id="start-golden">?</span> pays double</strong> — any word using it scores ×2.</li>
+        <li>Valid words in a row build a <strong>combo</strong> (×2, ×3, ×4). A mistake breaks it.</li>
+        <li>The last <strong>10 seconds are Frenzy</strong> — every word pays double.</li>
+        <li><strong>3 strikes</strong> (unknown word, wrong letter, repeat) snap the thread and end the round.</li>
+      </ol>
+      <p class="controls">Controls: type a word + <kbd>Enter</kbd>, or tap Submit. Hint suggests a word (−15 pts, 3 per round).</p>
+      <p class="first-word">First word: <strong id="start-word">—</strong> → your word starts with
+        <strong id="start-letter">—</strong></p>
+      <div class="start-actions">
+        <button id="start-button" class="btn primary" type="button">Start weaving</button>
+        <button id="how-button" class="btn" type="button">Why it hooks</button>
+      </div>
+      <p id="how-to" class="why" hidden>Every chain is different: the golden letter, the start word
+        and the clock force quick, creative picks — long rare words pay most, but a safe short word
+        keeps the combo alive. One more word, one more thread.</p>
+      <p class="best">Best score: <strong id="best-score">0</strong></p>
+    </div>
+  </section>
+
+  <!-- Play screen: timer, score, combo, chain, input. -->
+  <section id="screen-play" class="screen" aria-label="Game screen">
+    <div class="hud">
+      <div class="hud-cell"><span class="label">Time</span><strong id="timer">60s</strong>
+        <span id="frenzy-badge" class="badge frenzy" hidden>FRENZY ×2</span></div>
+      <div class="hud-cell"><span class="label">Score</span><strong id="score">0</strong></div>
+      <div class="hud-cell"><span class="label">Combo</span><strong id="combo">—</strong></div>
+      <div class="hud-cell"><span class="label">Strikes</span><strong id="strikes">···</strong></div>
+    </div>
+    <div class="timer-track"><div id="timer-bar" class="timer-bar"></div></div>
+    <p class="prompt">Next word starts with <strong id="next-letter">?</strong>
+      · Golden letter: <strong id="golden-letter">?</strong> (×2)</p>
+    <ul id="chain" class="chain" aria-label="Words woven so far"></ul>
+    <p id="feedback" class="feedback" aria-live="polite"></p>
+    <form id="word-form" autocomplete="off">
+      <input id="word-input" type="text" placeholder="Type your word…" maxlength="8"
+        autocapitalize="off" spellcheck="false" aria-label="Your word">
+      <button class="btn primary" type="submit">Weave it</button>
+      <button id="hint-button" class="btn" type="button">Hint (<span id="hint-count">3/3</span>)</button>
+    </form>
+    <p class="tip">Tip: long words with J, Q, X, Z pay a rarity bonus. Short safe words keep the combo alive.</p>
+  </section>
+
+  <!-- End screen: final score and the full chain. -->
+  <section id="screen-end" class="screen" aria-label="Game over screen">
+    <div class="card">
+      <h2>Round over</h2>
+      <p id="end-badge" class="badge best-badge" hidden>★ NEW BEST SCORE ★</p>
+      <p id="end-reason" class="end-reason">Time's up — the loom rests.</p>
+      <p class="final-score"><span id="final-score">0</span><span class="label">points</span></p>
+      <dl class="stats">
+        <div><dt>Words woven</dt><dd id="final-words">0</dd></div>
+        <div><dt>Best combo streak</dt><dd id="final-streak">0</dd></div>
+        <div><dt>Longest word</dt><dd id="final-longest">—</dd></div>
+        <div><dt>Best score</dt><dd id="final-best">0</dd></div>
+      </dl>
+      <p class="end-chain-label">Your chain:</p>
+      <p id="end-chain" class="end-chain"></p>
+      <button id="again-button" class="btn primary" type="button">Weave again</button>
+    </div>
+  </section>
+
+  <footer class="foot">Letter Loom — an original word-chain game. No accounts, no network, just words.</footer>
+</main>
+<script type="module" src="./main.mjs"></script>
+</body>
+</html>
